@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #667eea;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #667eea;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .palindrome {
+      color: green;
+    }
+
+    .not-palindrome {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Palindrome Checker</h1>
+    <input type="text" id="inputString" placeholder="Enter a string">
+    <br>
+    <button onclick="checkPalindrome()">Check</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function isPalindrome(str) {
+      let cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+      let reversed = cleaned.split("").reverse().join("");
+      return cleaned === reversed;
+    }
+
+    function checkPalindrome() {
+      let input = document.getElementById("inputString").value;
+      let result = isPalindrome(input);
+      let resultElement = document.getElementById("result");
+
+      if (result) {
+        resultElement.innerText = "✅ Palindrome!";
+        resultElement.className = "palindrome";
+      } else {
+        resultElement.innerText = "❌ Not a palindrome";
+        resultElement.className = "not-palindrome";
+      }
+    }
+  </script>
+</body>
+</html>
